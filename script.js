@@ -3,9 +3,6 @@ if (localStorage.getItem("authenticated") !== "true") {
   window.location.href = "index.html";
 }
 
-// Recuperar nombre de usuario
-const username = localStorage.getItem("username") || "Anónimo";
-
 // ---------------- Firebase ----------------
 import { db } from "./firebase-config.js";
 import { collection, addDoc, onSnapshot, getDocs, query, where, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
@@ -77,8 +74,8 @@ async function loadNotes(year, month) {
     const list = document.getElementById(`notes-${nota.dia}`);
     if (list) {
       const li = document.createElement("li");
-      li.textContent = `${nota.texto} (por ${nota.usuario})`;
-      li.dataset.id = docSnap.id;
+      li.textContent = nota.texto;
+      li.dataset.id = docSnap.id; // Guardar id para eliminar
       li.addEventListener("click", () => eliminarNota(li.dataset.id, li));
       list.appendChild(li);
     }
@@ -92,9 +89,10 @@ onSnapshot(notasRef, (snapshot) => {
     if (nota.mes === month + 1 && nota.año === year) {
       const list = document.getElementById(`notes-${nota.dia}`);
       if (list) {
-        if (![...list.children].some(li => li.textContent.startsWith(nota.texto))) {
+        // Evitar duplicados
+        if (![...list.children].some(li => li.textContent === nota.texto)) {
           const li = document.createElement("li");
-          li.textContent = `${nota.texto} (por ${nota.usuario})`;
+          li.textContent = nota.texto;
           li.dataset.id = change.doc.id;
           li.addEventListener("click", () => eliminarNota(li.dataset.id, li));
           list.appendChild(li);
@@ -110,19 +108,18 @@ async function guardarNota(dia, texto) {
     dia: dia,
     texto: texto,
     mes: month + 1,
-    año: year,
-    usuario: username
+    año: year
   });
   return docRef.id;
 }
 
-// ---------------- Agregar nota ----------------
+// ---------------- Agregar nota desde prompt ----------------
 async function addNote(day) {
   const note = prompt("Escribe una nota (haz clic en una nota para eliminarla)");
   if (note) {
     const list = document.getElementById(`notes-${day}`);
     const li = document.createElement("li");
-    li.textContent = `${note} (por ${username})`;
+    li.textContent = note;
 
     const id = await guardarNota(day, note);
     li.dataset.id = id;
@@ -142,6 +139,4 @@ async function eliminarNota(id, liElement) {
 
 // ---------------- Inicializar calendario ----------------
 createCalendar(year, month);
-
-// ---------------- Hacer que addNote sea accesible desde HTML ----------------
 window.addNote = addNote;
