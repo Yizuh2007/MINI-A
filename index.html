@@ -5,53 +5,55 @@
   <title>Login Calendario</title>
   <link rel="stylesheet" href="styles.css">
   <style>
-    /* Fondo con degradado rosa y corazones */
+    /* Fondo degradado rosa */
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      background: linear-gradient(135deg, #ff9ec4, #ff6fa3);
       overflow: hidden;
+      margin: 0;
+      background: linear-gradient(135deg, #ff9ec4, #ff6fa3);
       position: relative;
     }
 
     /* Corazones animados */
     .heart {
       position: absolute;
-      width: 20px;
-      height: 20px;
-      background: #fff0f5;
+      width: 30px;
+      height: 30px;
+      background: #ffc0cb;
       transform: rotate(45deg);
       animation: float 6s linear infinite;
       opacity: 0.7;
+      z-index: 0;
     }
 
     .heart::before,
     .heart::after {
       content: "";
       position: absolute;
-      width: 20px;
-      height: 20px;
-      background: #fff0f5;
+      width: 30px;
+      height: 30px;
+      background: #ffc0cb;
       border-radius: 50%;
     }
 
     .heart::before {
-      top: -10px;
+      top: -15px;
       left: 0;
     }
 
     .heart::after {
-      left: 10px;
+      left: 15px;
       top: 0;
     }
 
     @keyframes float {
-      0% { transform: translateY(0) rotate(45deg); opacity:0.7; }
-      50% { opacity:1; }
-      100% { transform: translateY(-800px) rotate(45deg); opacity:0; }
+      0% { transform: translateY(0) rotate(45deg); opacity: 0.7; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-600px) rotate(45deg); opacity: 0; }
     }
 
     /* Caja de login */
@@ -61,8 +63,8 @@
       border-radius: 20px;
       box-shadow: 0 8px 25px rgba(0,0,0,0.2);
       text-align: center;
-      z-index: 1;
-      width: 300px;
+      z-index: 10;
+      width: 320px;
       position: relative;
     }
 
@@ -105,19 +107,22 @@
     #error {
       color: #ff1a75;
       margin-top: 10px;
+      font-weight: bold;
     }
   </style>
 </head>
 <body>
 
   <!-- Corazones de fondo -->
-  <div class="heart" style="left:10%; animation-duration:5s;"></div>
-  <div class="heart" style="left:25%; animation-duration:7s;"></div>
-  <div class="heart" style="left:40%; animation-duration:6s;"></div>
-  <div class="heart" style="left:55%; animation-duration:8s;"></div>
-  <div class="heart" style="left:70%; animation-duration:5.5s;"></div>
-  <div class="heart" style="left:85%; animation-duration:7.5s;"></div>
+  <div class="heart" style="left:5%; animation-duration:5s;"></div>
+  <div class="heart" style="left:15%; animation-duration:7s;"></div>
+  <div class="heart" style="left:30%; animation-duration:6s;"></div>
+  <div class="heart" style="left:45%; animation-duration:8s;"></div>
+  <div class="heart" style="left:60%; animation-duration:5.5s;"></div>
+  <div class="heart" style="left:75%; animation-duration:7.5s;"></div>
+  <div class="heart" style="left:90%; animation-duration:6.5s;"></div>
 
+  <!-- Caja de login -->
   <div class="login-box">
     <h2>Iniciar sesión</h2>
     <input type="text" id="username" placeholder="Nombre de usuario" required>
