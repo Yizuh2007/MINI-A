@@ -2,6 +2,7 @@
 if (localStorage.getItem("authenticated") !== "true") {
   window.location.href = "index.html";
 }
+const username = localStorage.getItem("username");
 
 // ---------------- Firebase ----------------
 import { db } from "./firebase-config.js";
@@ -35,7 +36,10 @@ async function createCalendar(year, month) {
   for (let d = 1; d <= daysInMonth; d++) {
     html += `<div class="day" data-day="${d}">
                <span>${d}</span>
-               <button class="add-btn" data-day="${d}">+</button>
+               <div class="add-note-container">
+                 <input type="text" class="note-input" placeholder="Añadir nota..."/>
+                 <button class="add-btn" data-day="${d}">+</button>
+               </div>
                <ul id="notes-${d}" class="notes-list"></ul>
              </div>`;
   }
@@ -49,7 +53,13 @@ async function createCalendar(year, month) {
 
   // Botones para agregar nota
   document.querySelectorAll(".add-btn").forEach(btn => {
-    btn.addEventListener("click", () => addNote(Number(btn.dataset.day)));
+    btn.addEventListener("click", () => {
+      const day = Number(btn.dataset.day);
+      const input = btn.previousElementSibling;
+      const noteText = input.value.trim();
+      if (noteText) addNote(day, noteText);
+      input.value = "";
+    });
   });
 
   // Cargar notas existentes
@@ -66,8 +76,16 @@ function changeMonth(delta) {
 
 // ---------------- Cargar notas existentes ----------------
 async function loadNotes(year, month) {
-  const q = query(notasRef, where("mes", "==", month + 1), where("año", "==", year));
+  const q = query(
+    notasRef, 
+    where("mes", "==", month + 1), 
+    where("año", "==", year),
+    where("usuario", "==", username)
+  );
   const snapshot = await getDocs(q);
+
+  // Limpiar listas para evitar duplicados
+  document.querySelectorAll(".notes-list").forEach(ul => ul.innerHTML = "");
 
   snapshot.forEach(docSnap => {
     const nota = docSnap.data();
@@ -75,7 +93,7 @@ async function loadNotes(year, month) {
     if (list) {
       const li = document.createElement("li");
       li.textContent = nota.texto;
-      li.dataset.id = docSnap.id; // Guardar id para eliminar
+      li.dataset.id = docSnap.id;
       li.addEventListener("click", () => eliminarNota(li.dataset.id, li));
       list.appendChild(li);
     }
@@ -86,7 +104,7 @@ async function loadNotes(year, month) {
 onSnapshot(notasRef, (snapshot) => {
   snapshot.docChanges().forEach(change => {
     const nota = change.doc.data();
-    if (nota.mes === month + 1 && nota.año === year) {
+    if (nota.mes === month + 1 && nota.año === year && nota.usuario === username) {
       const list = document.getElementById(`notes-${nota.dia}`);
       if (list) {
         // Evitar duplicados
@@ -108,20 +126,20 @@ async function guardarNota(dia, texto) {
     dia: dia,
     texto: texto,
     mes: month + 1,
-    año: year
+    año: year,
+    usuario: username
   });
   return docRef.id;
 }
 
-// ---------------- Agregar nota desde prompt ----------------
-async function addNote(day) {
-  const note = prompt("Escribe una nota (haz clic en una nota para eliminarla)");
-  if (note) {
+// ---------------- Agregar nota ----------------
+async function addNote(day, noteText) {
+  if (noteText) {
     const list = document.getElementById(`notes-${day}`);
     const li = document.createElement("li");
-    li.textContent = note;
+    li.textContent = noteText;
 
-    const id = await guardarNota(day, note);
+    const id = await guardarNota(day, noteText);
     li.dataset.id = id;
     li.addEventListener("click", () => eliminarNota(id, li));
 
