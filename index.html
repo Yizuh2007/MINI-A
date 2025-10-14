@@ -23,9 +23,9 @@
       position: absolute;
       width: 30px;
       height: 30px;
-      background: #ffc0cb;
+      background-color: #ffc0cb;
       transform: rotate(45deg);
-      animation: float 6s linear infinite;
+      animation: float 10s linear infinite;
       opacity: 0.7;
       z-index: 0;
     }
@@ -36,7 +36,7 @@
       position: absolute;
       width: 30px;
       height: 30px;
-      background: #ffc0cb;
+      background-color: #ffc0cb;
       border-radius: 50%;
     }
 
@@ -51,9 +51,17 @@
     }
 
     @keyframes float {
-      0% { transform: translateY(0) rotate(45deg); opacity: 0.7; }
-      50% { opacity: 1; }
-      100% { transform: translateY(-600px) rotate(45deg); opacity: 0; }
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 0.7;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-600px) rotate(45deg);
+        opacity: 0;
+      }
     }
 
     /* Caja de login */
@@ -114,13 +122,13 @@
 <body>
 
   <!-- Corazones de fondo -->
-  <div class="heart" style="left:5%; animation-duration:5s;"></div>
-  <div class="heart" style="left:15%; animation-duration:7s;"></div>
-  <div class="heart" style="left:30%; animation-duration:6s;"></div>
-  <div class="heart" style="left:45%; animation-duration:8s;"></div>
-  <div class="heart" style="left:60%; animation-duration:5.5s;"></div>
-  <div class="heart" style="left:75%; animation-duration:7.5s;"></div>
-  <div class="heart" style="left:90%; animation-duration:6.5s;"></div>
+  <div class="heart" style="left:5%; animation-duration:8s;"></div>
+  <div class="heart" style="left:15%; animation-duration:10s;"></div>
+  <div class="heart" style="left:30%; animation-duration:7s;"></div>
+  <div class="heart" style="left:45%; animation-duration:12s;"></div>
+  <div class="heart" style="left:60%; animation-duration:9s;"></div>
+  <div class="heart" style="left:75%; animation-duration:11s;"></div>
+  <div class="heart" style="left:90%; animation-duration:8s;"></div>
 
   <!-- Caja de login -->
   <div class="login-box">
