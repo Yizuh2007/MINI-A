@@ -92,7 +92,7 @@ async function loadNotes(year, month) {
     const list = document.getElementById(`notes-${nota.dia}`);
     if (list) {
       const li = document.createElement("li");
-      li.textContent = nota.texto;
+      li.textContent = `${nota.texto} (${nota.usuario})`; // Mostrar quien la puso
       li.dataset.id = docSnap.id;
       li.addEventListener("click", () => eliminarNota(li.dataset.id, li));
       list.appendChild(li);
@@ -108,9 +108,9 @@ onSnapshot(notasRef, (snapshot) => {
       const list = document.getElementById(`notes-${nota.dia}`);
       if (list) {
         // Evitar duplicados
-        if (![...list.children].some(li => li.textContent === nota.texto)) {
+        if (![...list.children].some(li => li.textContent === `${nota.texto} (${nota.usuario})`)) {
           const li = document.createElement("li");
-          li.textContent = nota.texto;
+          li.textContent = `${nota.texto} (${nota.usuario})`;
           li.dataset.id = change.doc.id;
           li.addEventListener("click", () => eliminarNota(li.dataset.id, li));
           list.appendChild(li);
@@ -137,7 +137,7 @@ async function addNote(day, noteText) {
   if (noteText) {
     const list = document.getElementById(`notes-${day}`);
     const li = document.createElement("li");
-    li.textContent = noteText;
+    li.textContent = `${noteText} (${username})`; // Mostrar usuario
 
     const id = await guardarNota(day, noteText);
     li.dataset.id = id;
